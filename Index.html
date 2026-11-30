@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0066cc">
+  <title>Portal de Evidencias - UTC</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+
+  <div class="device-frame">
+
+    <div id="screen-login" class="screen active">
+      <div class="content-login">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <span class="material-icons-outlined">folder</span>
+          </div>
+        </div>
+        
+        <h1 class="app-title">PORTAL DE EVIDENCIAS</h1>
+        <p class="app-subtitle">Módulo 1: Control de Acceso</p>
+        
+        <div class="form-group">
+          <div class="input-box">
+            <span class="material-icons-outlined">email</span>
+            <input type="text" id="login-user" value="" placeholder="Usuario o Correo">
+          </div>
+          
+          <div class="input-box">
+            <span class="material-icons-outlined">lock</span>
+            <input type="password" id="login-pass" value="" placeholder="Contraseña">
+          </div>
+          
+          <button class="btn btn-primary" onclick="login()">Iniciar Sesión</button>
+          <button class="btn btn-secondary" onclick="openRegister()">Registrar Nueva Cuenta</button>
+          
+          <a class="guest-link" onclick="guestLogin()">Entrar como Invitado</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-dashboard" class="screen">
+      <div class="app-header">
+        <h2 class="header-title">PORTAL DE EVIDENCIAS</h2>
+        <p class="header-subtitle" id="user-mode-label">Modo: Inicio de Sesión</p>
+      </div>
+
+      <div class="content-dashboard">
+        <div class="select-container">
+          <label class="select-label">SELECCIONAR MÓDULO:</label>
+          <div class="select-wrapper">
+            <select id="module-select" onchange="renderModule(this.value)">
+              <option value="2">2. Perfil</option>
+              <option value="3">3. Formación Académica</option>
+              <option value="4">4. Formación Extracurricular</option>
+              <option value="5">5. Experiencia Laboral</option>
+              <option value="6">6. Proyectos / Prácticas</option>
+              <option value="7">7. Habilidades</option>
+              <option value="8">8. Intereses e Imprimir CV</option>
+            </select>
+            <span class="material-icons-outlined select-arrow">arrow_drop_down</span>
+          </div>
+        </div>
+
+        <div class="card" id="module-card"></div>
+
+        <button class="btn btn-logout" onclick="logout()">Cerrar Sesión</button>
+      </div>
+
+      <button class="fab" onclick="openUMLModal()" title="Ver Arquitectura UML (SABER HACER 4)">
+        <span class="material-icons-outlined">account_tree</span>
+      </button>
+
+      <div class="nav-bar">
+        <button class="nav-btn" onclick="logout()"><span class="material-icons-outlined">arrow_back</span></button>
+        <button class="nav-btn" onclick="showScreen('screen-dashboard')"><span class="material-icons-outlined">circle</span></button>
+        <button class="nav-btn" onclick="openUMLModal()"><span class="material-icons-outlined">square</span></button>
+      </div>
+    </div>
+
+    <div id="modal-register" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Registro de Nueva Cuenta</h3>
+          <span class="close-btn" onclick="closeModal('modal-register')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="form-group-modal">
+            <label>Nombre Completo</label>
+            <input type="text" id="reg-name" placeholder="Ej. Juan Pérez">
+          </div>
+          <div class="form-group-modal">
+            <label>Correo Electrónico / Usuario</label>
+            <input type="text" id="reg-email" placeholder="usuario@evidencias.com">
+          </div>
+          <div class="form-group-modal">
+            <label>Contraseña</label>
+            <input type="password" id="reg-pass" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" onclick="submitRegister()">Crear Cuenta</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-uml" class="modal">
+      <div class="modal-content large">
+        <div class="modal-header">
+          <h3>Arquitectura de Software (UML)</h3>
+          <span class="close-btn" onclick="closeModal('modal-uml')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <p class="uml-tag">DOCUMENTACIÓN TÉCNICA | SH4</p>
+          <div class="uml-section">
+            <h4><span class="material-icons-outlined">schema</span> Casos de Uso Multi-usuario</h4>
+            <ul class="uml-list">
+              <li>1. Registro de Nuevas Cuentas</li>
+              <li>2. Inicio de Sesión Multi-perfil</li>
+              <li>5. Gestión Dinámica de Evidencias</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

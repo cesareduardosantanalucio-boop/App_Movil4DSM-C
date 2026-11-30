@@ -1,0 +1,28 @@
+{
+  "appName": "Portal de Evidencias UTC",
+  "shortName": "Evidencias UTC",
+  "version": "1.0.0",
+  "serviceWorker": {
+    "scriptUrl": "./sw.js",
+    "scope": "./",
+    "cacheName": "portal-evidencias-utc-v1",
+    "updateOnLoad": true,
+    "autoClaim": true,
+    "skipWaiting": true
+  },
+  "assets": [
+    "./",
+    "./index.html",
+    "./styles.css",
+    "./app.js",
+    "./swmanager.json"
+  ],
+  "install": {
+    "enabled": true,
+    "startUrl": "./index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "themeColor": "#0066cc",
+    "backgroundColor": "#0b131f"
+  }
+}
